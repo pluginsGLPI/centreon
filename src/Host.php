@@ -585,19 +585,7 @@ class Host extends CommonDBTM
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if ($item instanceof CommonDBTM) {
-<<<<<<< HEAD
-            $nb = countElementsInTable(
-                self::getTable(),
-                [
-                    'items_id' => $item->getID(),
-                    'itemtype' => $item::class,
-                ],
-            );
-
             return self::createTabEntry(self::getTypeName(), 0, $item::class, Config::getIcon());
-=======
-            return self::createTabEntry(self::getTypeName(), 0, $item::getType(), Config::getIcon());
->>>>>>> 7e6e729 (Fix: Speed up the Centreon status column and index centreon_id (#91))
         }
 
         return '';
